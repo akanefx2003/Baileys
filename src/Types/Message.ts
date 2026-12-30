@@ -229,7 +229,16 @@ export type WASendableProduct = Omit<proto.Message.ProductMessage.IProductSnapsh
 	productImage: WAMediaUpload
 }
 
+/** bouton : `copy` (copier un texte), `url` (ouvrir un lien) ou `id` (réponse rapide) */
+export type NativeFlowButton = { text: string } & ({ copy: string } | { url: string } | { id: string })
+
 export type AnyRegularMessageContent = (
+	| ({
+			text: string
+			footer?: string
+			nativeFlow: NativeFlowButton[]
+	  } & Mentionable &
+			Contextable)
 	| ({
 			text: string
 			linkPreview?: WAUrlInfo | null

@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto'
 import NodeCache from '@cacheable/node-cache'
 import { Boom } from '@hapi/boom'
 import { proto } from '../../WAProto/index.js'
@@ -1090,6 +1091,33 @@ export const makeMessagesSocket = (config: SocketConfig) => {
 
 			if (additionalNodes && additionalNodes.length > 0) {
 				;(stanza.content as BinaryNode[]).push(...additionalNodes)
+			}
+
+			// sans ce nœud, WhatsApp n'affiche pas les boutons
+			if (
+				normalizeMessageContent(message)?.interactiveMessage?.nativeFlowMessage &&
+				!additionalNodes?.some(n => n.tag === 'biz')
+			) {
+				;(stanza.content as BinaryNode[]).push({
+					tag: 'biz',
+					attrs: {
+						actual_actors: '2',
+						host_storage: '2',
+						privacy_mode_ts: `${unixTimestampSeconds()}`
+					},
+					content: [
+						{
+							tag: 'interactive',
+							attrs: { type: 'native_flow', v: '1' },
+							content: [{ tag: 'native_flow', attrs: { v: '9', name: 'mixed' } }]
+						},
+						{
+							tag: 'quality_control',
+							attrs: { decision_id: randomBytes(20).toString('hex'), source_type: 'third_party' },
+							content: [{ tag: 'decision_source', attrs: { value: 'df' } }]
+						}
+					]
+				})
 			}
 
 			logger.debug({ msgId }, `sending message to ${participants.length} devices`)

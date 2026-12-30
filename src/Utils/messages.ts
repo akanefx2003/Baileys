@@ -397,7 +397,23 @@ export const generateWAMessageContent = async (
 	options: MessageContentGenerationOptions
 ) => {
 	let m: WAMessageContent = {}
-	if (hasNonNullishProperty(message, 'text')) {
+	if (hasNonNullishProperty(message, 'nativeFlow')) {
+		const { text, footer, nativeFlow, mentions } = message as any
+		const buttons = nativeFlow.map((b: any) => {
+			const [name, params] = b.copy
+				? ['cta_copy', { copy_code: b.copy }]
+				: b.url
+					? ['cta_url', { url: b.url, merchant_url: b.url }]
+					: ['quick_reply', { id: b.id }]
+			return { name, buttonParamsJson: JSON.stringify({ display_text: b.text, ...params }) }
+		})
+		m.interactiveMessage = {
+			body: { text },
+			footer: footer ? { text: footer } : undefined,
+			nativeFlowMessage: { buttons, messageVersion: 1 },
+			contextInfo: mentions?.length ? { mentionedJid: mentions } : undefined
+		}
+	} else if (hasNonNullishProperty(message, 'text')) {
 		const extContent = { text: message.text } as WATextMessage
 
 		let urlInfo = message.linkPreview
