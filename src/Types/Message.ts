@@ -199,6 +199,8 @@ export type AnyMediaMessageContent = (
 	| ({
 			sticker: WAMediaUpload
 			isAnimated?: boolean
+			/** son du sticker : Ogg Opus ou M4A, 1 Mo et 30 s au plus */
+			sound?: WAMediaUpload
 	  } & WithDimensions)
 	| ({
 			document: WAMediaUpload

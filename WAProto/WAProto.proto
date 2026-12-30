@@ -2126,6 +2126,7 @@ message Message {
     optional EncCommentMessage encCommentMessage = 71;
     optional BCallMessage bcallMessage = 72;
     optional FutureProofMessage lottieStickerMessage = 74;
+    optional FutureProofMessage audioStickerMessage = 134;
     optional EventMessage eventMessage = 75;
     optional EncEventResponseMessage encEventResponseMessage = 76;
     optional CommentMessage commentMessage = 77;
@@ -3500,6 +3501,7 @@ message Message {
         optional bool isLottie = 21;
         optional string accessibilityLabel = 22;
         optional Message.MediaKeyDomain mediaKeyDomain = 23;
+        optional Message.AudioMessage audioMessage = 26;
     }
 
     message StickerPackMessage {

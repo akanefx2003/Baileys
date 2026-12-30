@@ -19,6 +19,7 @@
 - [🌐 Connexion](#-connexion)
 - [✉️ Envoyer des messages](#️-envoyer-des-messages)
 - [🔘 Boutons](#-boutons)
+- [🔊 Sticker avec son](#-sticker-avec-son)
 - [🙏 Crédits](#-crédits)
 
 ## ✨ Nouveautés
@@ -26,6 +27,7 @@
 | Fonction | Description | Depuis |
 |---|---|---|
 | 🔘 `nativeFlow` | Boutons copier, lien et réponse rapide | 1.0.0 |
+| 🔊 `sound` | Sticker avec son | 1.1.0 |
 
 ## 📥 Installation
 
@@ -126,6 +128,18 @@ Une phrase qui explique.
 await sock.sendMessage(jid, { })
 ```
 -->
+
+## 🔊 Sticker avec son
+
+```js
+await sock.sendMessage(jid, {
+  sticker: webp,      // WebP animé
+  isAnimated: true,
+  sound: audio        // Ogg Opus ou M4A, 1 Mo et 30 s au plus
+})
+```
+
+Le destinataire touche le sticker pour entendre le son.
 
 ## 🙏 Crédits
 

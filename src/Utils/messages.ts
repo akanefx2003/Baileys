@@ -40,6 +40,7 @@ import {
 	getRawMediaUploadData,
 	type MediaDownloadOptions
 } from './messages-media'
+import { readStickerSound } from './sticker-sound'
 import { shouldIncludeReportingToken } from './reporting-utils'
 
 type ExtractByKey<T, K extends PropertyKey> = T extends Record<K, any> ? T : never
@@ -413,6 +414,14 @@ export const generateWAMessageContent = async (
 			nativeFlowMessage: { buttons, messageVersion: 1 },
 			contextInfo: mentions?.length ? { mentionedJid: mentions } : undefined
 		}
+	} else if (hasNonNullishProperty(message, 'sticker') && (message as any).sound) {
+		const { sound, ...sticker } = message as any
+		const { audio, ...soundInfo } = await readStickerSound(sound, options.options)
+		const prepared = await prepareWAMessageMedia(sticker, options)
+		const { audioMessage } = await prepareWAMessageMedia({ audio, ...soundInfo }, options)
+		prepared.stickerMessage!.audioMessage = audioMessage
+		// WhatsApp attend cette enveloppe pour un sticker avec son
+		m.audioStickerMessage = { message: prepared }
 	} else if (hasNonNullishProperty(message, 'text')) {
 		const extContent = { text: message.text } as WATextMessage
 
@@ -825,6 +834,7 @@ export const normalizeMessageContent = (content: WAMessageContent | null | undef
 			message?.documentWithCaptionMessage ||
 			message?.viewOnceMessageV2 ||
 			message?.viewOnceMessageV2Extension ||
+			message?.audioStickerMessage ||
 			message?.editedMessage ||
 			message?.associatedChildMessage ||
 			message?.groupStatusMessage ||
