@@ -1,73 +1,82 @@
 
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1">
-      <stop stop-color="#050816"/>
-      <stop offset="1" stop-color="#160b2e"/>
-    </linearGradient>
-    <linearGradient id="neon">
-      <stop stop-color="#00f5ff"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1">
+    <stop stop-color="#080b16"/>
+    <stop offset="1" stop-color="#180b26"/>
+  </linearGradient>
+  <linearGradient id="pink">
+    <stop stop-color="#ff386b"/>
+    <stop offset="1" stop-color="#a855f7"/>
+  </linearGradient>
+  <filter id="glow">
+    <feGaussianBlur stdDeviation="5" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
 
-  <rect width="1000" height="300" rx="18" fill="url(#bg)"/>
+<rect width="1000" height="360" rx="20" fill="url(#bg)"/>
 
-  <g stroke="#00eaff" opacity=".12">
-    <path d="M0 50H1000 M0 100H1000 M0 150H1000 M0 200H1000 M0 250H1000"/>
-    <path d="M100 0V300 M200 0V300 M300 0V300 M400 0V300 M500 0V300 M600 0V300 M700 0V300 M800 0V300 M900 0V300"/>
-  </g>
+<g stroke="#ff386b" opacity=".12">
+  <path d="M0 60H1000 M0 120H1000 M0 180H1000 M0 240H1000 M0 300H1000"/>
+  <path d="M100 0V360 M200 0V360 M300 0V360 M400 0V360 M500 0V360 M600 0V360 M700 0V360 M800 0V360 M900 0V360"/>
+</g>
 
-  <g fill="none" stroke="#00eaff" opacity=".5">
-    <path d="M25 25H150V35 M850 25H975V80 M25 220V275H180 M820 275H975V220"/>
-  </g>
+<rect x="25" y="25" width="950" height="310" rx="14"
+ fill="none" stroke="#ff386b" stroke-opacity=".5"/>
 
-  <g fill="#00f5ff">
-    <circle cx="100" cy="80" r="2">
-      <animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="850" cy="200" r="2">
-      <animate attributeName="opacity" values=".2;1;.2" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="700" cy="60" r="2">
-      <animate attributeName="opacity" values="1;.1;1" dur="3s" repeatCount="indefinite"/>
-    </circle>
-  </g>
+<text x="55" y="65" font-family="monospace" font-size="13"
+ fill="#ff668e" letter-spacing="4">
+  AKANE TECHNOLOGY // WHATSAPP ECOSYSTEM
+</text>
 
-  <text x="55" y="65" fill="#00f5ff" font-family="monospace" font-size="13" letter-spacing="4">
-    SYSTEM ONLINE // GITHUB PROFILE
-  </text>
+<text x="55" y="155" font-family="monospace"
+ font-size="67" font-weight="bold" fill="url(#pink)" filter="url(#glow)">
+ AKANE MD
+ <animate attributeName="opacity"
+ values="1;.65;1" dur="2s" repeatCount="indefinite"/>
+</text>
 
-  <text x="55" y="155" font-family="monospace" font-size="66" font-weight="bold" fill="url(#neon)" filter="url(#glow)">
-    BORUTO
-    <animate attributeName="opacity" values="1;.75;1" dur="3s" repeatCount="indefinite"/>
-  </text>
+<text x="60" y="195" font-family="monospace"
+ font-size="17" fill="#e2d5ff">
+ NEXT GENERATION WHATSAPP BOT
+</text>
 
-  <text x="60" y="190" fill="#a5b4fc" font-family="monospace" font-size="17">
-    &lt; BUILD. CREATE. INNOVATE. /&gt;
-  </text>
+<path d="M60 220H500" stroke="url(#pink)" stroke-width="2"/>
 
-  <path d="M60 215H500" stroke="url(#neon)" stroke-width="2"/>
+<g font-family="monospace" font-size="13" fill="#ff8cab">
+ <text x="60" y="255">[01] NATIVE FLOW BUTTONS</text>
+ <text x="60" y="280">[02] INTERACTIVE MESSAGES</text>
+ <text x="60" y="305">[03] ADVANCED FEATURES</text>
+</g>
 
-  <text x="60" y="245" fill="#64748b" font-family="monospace" font-size="12">
-    [ DEVELOPER MODE ACTIVATED ]
-  </text>
+<g transform="translate(740 115)" fill="none"
+ stroke="#ff4d85" stroke-width="2" filter="url(#glow)">
+ <circle cx="0" cy="0" r="85" stroke-dasharray="8 8">
+  <animateTransform attributeName="transform"
+   type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+ </circle>
+ <circle cx="0" cy="0" r="65" opacity=".6"/>
+ <path d="M-35 -35L35 35 M35 -35L-35 35"/>
+ <path d="M0 -48L42 -24V24L0 48L-42 24V-24Z"/>
+ <circle cx="0" cy="0" r="12" fill="#ff4d85">
+  <animate attributeName="r" values="10;15;10"
+   dur="1.5s" repeatCount="indefinite"/>
+ </circle>
+</g>
 
-  <g transform="translate(730 90)" fill="none" stroke="url(#neon)" stroke-width="2" filter="url(#glow)">
-    <path d="M60 0L120 35V105L60 140L0 105V35Z"/>
-    <path d="M60 20L103 45V95L60 120L17 95V45Z" opacity=".5"/>
-    <path d="M40 55L60 40L80 55V85L60 100L40 85Z"/>
-    <circle cx="60" cy="70" r="8" fill="#00f5ff"/>
-  </g>
+<text x="740" y="250" text-anchor="middle"
+ font-family="monospace" font-size="13" fill="#ff8cab">
+ SYSTEM ONLINE
+</text>
 
-  <text x="730" y="265" fill="#00eaff" font-family="monospace" font-size="11" letter-spacing="3">
-    DIGITAL UNIVERSE
-  </text>
+<text x="740" y="280" text-anchor="middle"
+ font-family="monospace" font-size="11" fill="#9b8aa9">
+ POWERED BY DEV AKANE
+</text>
+
+<text x="55" y="330" font-family="monospace"
+ font-size="10" fill="#74647d">
+ © AKANE MD // DEVELOPER EDITION
+</text>
 </svg>
