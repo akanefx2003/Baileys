@@ -20,6 +20,7 @@
 - [✉️ Envoyer des messages](#️-envoyer-des-messages)
 - [🔘 Boutons](#-boutons)
 - [🔊 Sticker avec son](#-sticker-avec-son)
+- [⚡ Fonctions AKANE](#-fonctions-akane)
 - [🙏 Crédits](#-crédits)
 
 ## ✨ Nouveautés
@@ -28,6 +29,7 @@
 |---|---|---|
 | 🔘 `nativeFlow` | Boutons copier, lien et réponse rapide | 1.0.0 |
 | 🔊 `sound` | Sticker avec son | 1.1.0 |
+| ⚡ `sendButtons`, `waitForReply`, `sendTemporary`, `countdown` | Fonctions AKANE | 1.2.0 |
 
 ## 📥 Installation
 
@@ -140,6 +142,25 @@ await sock.sendMessage(jid, {
 ```
 
 Le destinataire touche le sticker pour entendre le son.
+
+## ⚡ Fonctions AKANE
+
+```js
+// Boutons qui lancent une fonction (actifs 1 heure ; `only` limite à une personne)
+await sock.sendButtons(jid, {
+  text: 'Choisis',
+  buttons: [{ text: '🎲 Jouer', onClick: () => sock.sendMessage(jid, { text: 'Parti !' }) }]
+})
+
+// Attendre la réponse d'une personne (null après 60 s)
+const msg = await sock.waitForReply(jid, { from: sender, timeout: 60000 })
+
+// Message effacé après 10 s
+await sock.sendTemporary(jid, { text: 'Secret' }, 10000)
+
+// Compte à rebours
+await sock.countdown(jid, 3, 'GO !')
+```
 
 ## 🙏 Crédits
 
