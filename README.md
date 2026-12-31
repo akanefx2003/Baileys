@@ -30,6 +30,7 @@
 | 🔘 `nativeFlow` | Boutons copier, lien et réponse rapide | 1.0.0 |
 | 🔊 `sound` | Sticker avec son | 1.1.0 |
 | ⚡ `sendButtons`, `waitForReply`, `sendTemporary`, `countdown` | Fonctions AKANE | 1.2.0 |
+| 🖼️ `image` / `video` + `nativeFlow` | Image ou vidéo avec légende et boutons | 1.2.2 |
 
 ## 📥 Installation
 
@@ -110,6 +111,19 @@ await sock.sendMessage(jid, {
 | `copy` | Copie le texte |
 | `url` | Ouvre le lien |
 | `id` | Réponse rapide, renvoyée au bot |
+
+### 🖼️ Image avec boutons
+
+Depuis la 1.2.2, l'image ou la vidéo et sa légende restent affichées avec les boutons.
+
+```js
+await sock.sendMessage(jid, {
+  image: { url: 'https://exemple.com/menu.jpg' },
+  caption: 'Mon menu',
+  footer: 'mini-akane',
+  nativeFlow: [{ text: '✅ Menu', id: '.menu' }]
+})
+```
 
 ### Lire le clic
 
