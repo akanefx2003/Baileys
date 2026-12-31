@@ -32,14 +32,14 @@
 
 <text x="55" y="155" font-family="monospace"
  font-size="67" font-weight="bold" fill="url(#pink)" filter="url(#glow)">
- AKANE MD
+ AKANE-BAILEYS
  <animate attributeName="opacity"
  values="1;.65;1" dur="2s" repeatCount="indefinite"/>
 </text>
 
 <text x="60" y="195" font-family="monospace"
  font-size="17" fill="#e2d5ff">
- NEXT GENERATION WHATSAPP BOT
+ NEXT GENERATION WHATSAPP BAILEYS 
 </text>
 
 <path d="M60 220H500" stroke="url(#pink)" stroke-width="2"/>
