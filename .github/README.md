@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"/>
 </p>
 
-<p align="center"><b>Un fork de <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a> avec des boutons faciles à envoyer.</b></p>
+<p align="center"><b>Un fork de <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a> avec des I'M NOT THE ORIGINAL AUTHOR OF THIS FORK, BUT THIS IS MY VERSION. ALL THE FEATURES WERE ADDED BY ME..</b></p>
 
 ## 📋 Sommaire
 
