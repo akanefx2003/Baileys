@@ -408,8 +408,17 @@ export const generateWAMessageContent = async (
 					: ['quick_reply', { id: b.id }]
 			return { name, buttonParamsJson: JSON.stringify({ display_text: b.text, ...params }) }
 		})
+		const { image, video, caption, gifPlayback, mimetype } = message as any
+		let nativeHeader: any
+		if (image || video) {
+			const media: any = image ? { image } : { video, gifPlayback }
+			if (mimetype) media.mimetype = mimetype
+			nativeHeader = { ...(await prepareWAMessageMedia(media, options)), hasMediaAttachment: true }
+		}
+		
 		m.interactiveMessage = {
-			body: { text },
+			header: nativeHeader,
+			body: { text: text ?? caption },
 			footer: footer ? { text: footer } : undefined,
 			nativeFlowMessage: { buttons, messageVersion: 1 },
 			contextInfo: mentions?.length ? { mentionedJid: mentions } : undefined
