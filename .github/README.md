@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/akanefx2003/Baileys/master/banner.svg" alt="akane-baileys" width="100%"/>
+  <img src="https://raw.githubusercontent.com/akanefx2003/Baileys/master/Media/akane-banner.svg" alt="akane-baileys" width="100%"/>
 </p>
 
 <p align="center">
@@ -10,8 +10,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge"/>
 </p>
 
-<p align="center"><b>Un fork de <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a> avec des fonctions en plus. 
-JE SUIS L'AUTEUR DE CETTE VERSION DE BAILEYS MAIS JE SUIS PAS L'AUTEUR ORIGINEL DE LA VERSION OFFICIEL</b></p>
+<p align="center"><b>Un fork de <a href="https://github.com/WhiskeySockets/Baileys">Baileys</a> avec des boutons faciles à envoyer.</b></p>
 
 ## 📋 Sommaire
 
@@ -22,6 +21,8 @@ JE SUIS L'AUTEUR DE CETTE VERSION DE BAILEYS MAIS JE SUIS PAS L'AUTEUR ORIGINEL 
 - [🔘 Boutons](#-boutons)
 - [🔊 Sticker avec son](#-sticker-avec-son)
 - [⚡ Fonctions AKANE](#-fonctions-akane)
+- [📢 Tags de groupe](#-tags-de-groupe)
+- [🎮 Mini-jeux](#-mini-jeux)
 - [🙏 Crédits](#-crédits)
 
 ## ✨ Nouveautés
@@ -31,6 +32,9 @@ JE SUIS L'AUTEUR DE CETTE VERSION DE BAILEYS MAIS JE SUIS PAS L'AUTEUR ORIGINEL 
 | 🔘 `nativeFlow` | Boutons copier, lien et réponse rapide | 1.0.0 |
 | 🔊 `sound` | Sticker avec son | 1.1.0 |
 | ⚡ `sendButtons`, `waitForReply`, `sendTemporary`, `countdown` | Fonctions AKANE | 1.2.0 |
+| 🖼️ `image` / `video` + `nativeFlow` | Image ou vidéo avec légende et boutons | 1.2.2 |
+| 🎮 `sendMiniApp` | Mini-jeux dans un message (expérimental) | 1.2.3 |
+| 📢 `sendTagAll`, `sendHideTag`, `sendMentionAll`, `sendGroupMention`, `sendTagAdmins`, `sendTag` | Tags de groupe | 1.3.0 |
 
 ## 📥 Installation
 
@@ -112,6 +116,19 @@ await sock.sendMessage(jid, {
 | `url` | Ouvre le lien |
 | `id` | Réponse rapide, renvoyée au bot |
 
+### 🖼️ Image avec boutons
+
+Depuis la 1.2.2, l'image ou la vidéo et sa légende restent affichées avec les boutons.
+
+```js
+await sock.sendMessage(jid, {
+  image: { url: 'https://exemple.com/menu.jpg' },
+  caption: 'Mon menu',
+  footer: 'mini-akane',
+  nativeFlow: [{ text: '✅ Menu', id: '.menu' }]
+})
+```
+
 ### Lire le clic
 
 ```js
@@ -162,6 +179,43 @@ await sock.sendTemporary(jid, { text: 'Secret' }, 10000)
 // Compte à rebours
 await sock.countdown(jid, 3, 'GO !')
 ```
+
+## 📢 Tags de groupe
+
+`jid` est l'identifiant d'un groupe (`...@g.us`). La librairie ne vérifie pas qui est admin : c'est ton bot qui décide qui peut utiliser ces fonctions.
+
+| Fonction | Effet |
+|---|---|
+| `sendTagAll(jid, texte)` | Mentionne tout le monde, liste visible |
+| `sendHideTag(jid, texte)` | Mentionne tout le monde, sans liste |
+| `sendMentionAll(jid, texte)` | « @all » natif de WhatsApp |
+| `sendGroupMention(jid, texte)` | Mentionne le groupe lui-même |
+| `sendTagAdmins(jid, texte)` | Mentionne les admins |
+| `sendTag(jid, texte, [ids])` | Mentionne les personnes choisies |
+
+```js
+await sock.sendTagAll(jid, 'Réunion !')
+await sock.sendTag(jid, 'Regarde', [userJid])
+```
+
+## 🎮 Mini-jeux
+
+```js
+await sock.sendMiniApp(jid, { game: 'snake', title: 'Mon jeu' })
+```
+
+| `game` | Jeu |
+|---|---|
+| `dino` | Dino (par défaut) |
+| `snake` | Serpent |
+| `morpion` | Morpion |
+| `run` | Akane Run |
+| `3d` | Test 3D |
+| `mots` | Mots |
+
+> ⚠️ Expérimental : ces jeux utilisent un format non officiel de WhatsApp. Ils peuvent ne pas s'afficher ou cesser de fonctionner.
+
+Format repéré grâce à [Gitplog](https://github.com/gitplog/GO).
 
 ## 🙏 Crédits
 
