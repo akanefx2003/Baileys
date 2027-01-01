@@ -1,3 +1,4 @@
+import { makeGroupTools } from './group-tools'
 import { makeSendMiniApp } from './games'
 import { makeTagHelpers } from './tags'
 import { randomBytes } from 'crypto'
@@ -113,5 +114,5 @@ export const addAkaneHelpers = <T extends Sock>(sock: T) => {
 		return sent
 	}
 
-	return Object.assign(sock, { sendButtons, waitForReply, sendTemporary, countdown, sendMiniApp: makeSendMiniApp(sock), ...makeTagHelpers(sock) })
+	return Object.assign(sock, { sendButtons, waitForReply, sendTemporary, countdown, sendMiniApp: makeSendMiniApp(sock), ...makeTagHelpers(sock), ...makeGroupTools(sock) })
 }

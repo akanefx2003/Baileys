@@ -23,6 +23,7 @@
 - [⚡ Fonctions AKANE](#-fonctions-akane)
 - [📢 Tags de groupe](#-tags-de-groupe)
 - [🎮 Mini-jeux](#-mini-jeux)
+- [🛡️ Groupe, modération et médias](#️-groupe-modération-et-médias)
 - [🙏 Crédits](#-crédits)
 
 ## ✨ Nouveautés
@@ -216,6 +217,36 @@ await sock.sendMiniApp(jid, { game: 'snake', title: 'Mon jeu' })
 > ⚠️ Expérimental : ces jeux utilisent un format non officiel de WhatsApp. Ils peuvent ne pas s'afficher ou cesser de fonctionner.
 
 Format repéré grâce à [Gitplog](https://github.com/gitplog/GO).
+
+## 🛡️ Groupe, modération et médias
+
+La librairie ne vérifie pas qui tape la commande : fais-le dans ton bot avec `getRoles`.
+
+```js
+const { isAdmin, isBotAdmin } = await sock.getRoles(jid, sender)
+
+await sock.kick(jid, [user])
+await sock.kickAll(jid)                  // tous les non-admins, irréversible
+await sock.closeGroup(jid)
+await sock.openGroup(jid)
+sock.setAutoMute(jid, { open: '08:00', close: '22:00' }) // null pour arrêter
+await sock.sendGroupInvite(jid, { reset: false })
+
+await sock.deleteMessage(message)
+await sock.deleteFrom(jid, user)         // messages vus depuis le démarrage
+await sock.clearChat(message)
+
+if (sock.hasLink(message)) {
+  const { action, count } = await sock.punish(message, { maxWarns: 4 })
+}
+sock.looksLikeBot(message)               // indice, pas une certitude
+sock.resetWarns(jid, user)
+sock.setAntiCall(true, { allow: [] })    // rejette les numéros non enregistrés
+
+await sock.sendProfilePicture(jid, target)
+const link = await sock.shortenUrl(await sock.uploadMedia(buffer, 'photo.jpg')) // lien public
+await sock.sendTelegramPack(jid, 'https://t.me/addstickers/nom', { token: process.env.TG_TOKEN })
+```
 
 ## 🙏 Crédits
 
