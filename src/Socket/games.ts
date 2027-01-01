@@ -2,8 +2,8 @@
 // Format de message HTML repéré grâce à @gitplog/GO (Gitplog). Expérimental : dépend de WhatsApp.
 import { randomUUID } from 'crypto'
 import { proto } from '../../WAProto/index.js'
-import { generateMessageIDV2 } from '../Utils/generics'
-import { generateWAMessageFromContent } from '../Utils/messages'
+import { generateMessageIDV2 } from '../Utils/generics.js'
+import { generateWAMessageFromContent } from '../Utils/messages.js'
 
 export type Game = 'dino' | 'snake' | 'morpion' | 'run'
 
