@@ -176,6 +176,17 @@ await sock.sendTemporary(jid, { text: 'Secret' }, 10000)
 await sock.countdown(jid, 3, 'GO !')
 ```
 
+## 📢 Tags de groupe
+
+```js
+await sock.sendTagAll(jid, 'Réunion !')      // tout le monde, liste visible
+await sock.sendHideTag(jid, 'Réunion !')     // tout le monde, sans liste
+await sock.sendMentionAll(jid, 'Réunion !')  // @all natif
+await sock.sendGroupMention(jid, 'Salut')    // le groupe lui-même
+await sock.sendTagAdmins(jid, 'Besoin d’aide')
+await sock.sendTag(jid, 'Regarde', [userJid]) // personnes choisies
+```
+
 ## 🙏 Crédits
 
 Basé sur [Baileys](https://github.com/WhiskeySockets/Baileys) de WhiskeySockets, sous licence MIT.

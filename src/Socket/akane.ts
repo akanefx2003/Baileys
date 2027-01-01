@@ -1,4 +1,5 @@
 import { makeSendMiniApp } from './games'
+import { makeTagHelpers } from './tags'
 import { randomBytes } from 'crypto'
 import type { proto } from '../../WAProto/index.js'
 import type { AnyMessageContent, WAMessage } from '../Types'
@@ -112,5 +113,5 @@ export const addAkaneHelpers = <T extends Sock>(sock: T) => {
 		return sent
 	}
 
-	return Object.assign(sock, { sendButtons, waitForReply, sendTemporary, countdown, sendMiniApp: makeSendMiniApp(sock) })
+	return Object.assign(sock, { sendButtons, waitForReply, sendTemporary, countdown, sendMiniApp: makeSendMiniApp(sock), ...makeTagHelpers(sock) })
 }

@@ -1,1 +1,1 @@
-export const AKANE_VERSION = '1.0.0'
+export const AKANE_VERSION = '1.3.0'
