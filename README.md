@@ -21,6 +21,8 @@
 - [🔘 Boutons](#-boutons)
 - [🔊 Sticker avec son](#-sticker-avec-son)
 - [⚡ Fonctions AKANE](#-fonctions-akane)
+- [📢 Tags de groupe](#-tags-de-groupe)
+- [🎮 Mini-jeux](#-mini-jeux)
 - [🙏 Crédits](#-crédits)
 
 ## ✨ Nouveautés
@@ -31,6 +33,8 @@
 | 🔊 `sound` | Sticker avec son | 1.1.0 |
 | ⚡ `sendButtons`, `waitForReply`, `sendTemporary`, `countdown` | Fonctions AKANE | 1.2.0 |
 | 🖼️ `image` / `video` + `nativeFlow` | Image ou vidéo avec légende et boutons | 1.2.2 |
+| 🎮 `sendMiniApp` | Mini-jeux dans un message (expérimental) | 1.2.3 |
+| 📢 `sendTagAll`, `sendHideTag`, `sendMentionAll`, `sendGroupMention`, `sendTagAdmins`, `sendTag` | Tags de groupe | 1.3.0 |
 
 ## 📥 Installation
 
@@ -178,14 +182,40 @@ await sock.countdown(jid, 3, 'GO !')
 
 ## 📢 Tags de groupe
 
+`jid` est l'identifiant d'un groupe (`...@g.us`). La librairie ne vérifie pas qui est admin : c'est ton bot qui décide qui peut utiliser ces fonctions.
+
+| Fonction | Effet |
+|---|---|
+| `sendTagAll(jid, texte)` | Mentionne tout le monde, liste visible |
+| `sendHideTag(jid, texte)` | Mentionne tout le monde, sans liste |
+| `sendMentionAll(jid, texte)` | « @all » natif de WhatsApp |
+| `sendGroupMention(jid, texte)` | Mentionne le groupe lui-même |
+| `sendTagAdmins(jid, texte)` | Mentionne les admins |
+| `sendTag(jid, texte, [ids])` | Mentionne les personnes choisies |
+
 ```js
-await sock.sendTagAll(jid, 'Réunion !')      // tout le monde, liste visible
-await sock.sendHideTag(jid, 'Réunion !')     // tout le monde, sans liste
-await sock.sendMentionAll(jid, 'Réunion !')  // @all natif
-await sock.sendGroupMention(jid, 'Salut')    // le groupe lui-même
-await sock.sendTagAdmins(jid, 'Besoin d’aide')
-await sock.sendTag(jid, 'Regarde', [userJid]) // personnes choisies
+await sock.sendTagAll(jid, 'Réunion !')
+await sock.sendTag(jid, 'Regarde', [userJid])
 ```
+
+## 🎮 Mini-jeux
+
+```js
+await sock.sendMiniApp(jid, { game: 'snake', title: 'Mon jeu' })
+```
+
+| `game` | Jeu |
+|---|---|
+| `dino` | Dino (par défaut) |
+| `snake` | Serpent |
+| `morpion` | Morpion |
+| `run` | Akane Run |
+| `3d` | Test 3D |
+| `mots` | Mots |
+
+> ⚠️ Expérimental : ces jeux utilisent un format non officiel de WhatsApp. Ils peuvent ne pas s'afficher ou cesser de fonctionner.
+
+Format repéré grâce à [Gitplog](https://github.com/gitplog/GO).
 
 ## 🙏 Crédits
 
